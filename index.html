@@ -1,84 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dreamy Dress Up — Deluxe</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dreamy Dress Up — Character Studio</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
-:root{--ink:#342a43;--muted:#8c8199;--pink:#f58db8;--lilac:#b8a4f4;--line:#eee7f3}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 5%,#fff2f8,transparent 35%),radial-gradient(circle at 90% 80%,#eeeaff,transparent 35%),#faf8fd;min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;padding:20px 5vw;border-bottom:1px solid #eee8f3;background:#ffffffb8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
-.brand{font-family:'Playfair Display',serif;font-size:25px}.brand span{color:#e77fae}.tag{font-size:11px;letter-spacing:2px;color:#9a8aa9;font-weight:800}
-button{font:inherit;border:0;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.03)}.pill{border-radius:999px;padding:11px 17px;background:white;color:var(--ink);box-shadow:0 5px 18px #4b2e5b12;font-weight:700}.primary{background:linear-gradient(120deg,#f38db8,#b19af2);color:white}
-main{max-width:1180px;margin:30px auto;padding:0 22px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.intro h1{font:700 clamp(30px,4vw,44px) 'Playfair Display',serif;margin:5px 0}.intro p{color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(350px,1fr);gap:22px}
-.preview,.wardrobe{background:#ffffffd9;border:1px solid #fff;border-radius:26px;box-shadow:0 18px 55px #59416a12;overflow:hidden}
-.preview{padding:18px;display:flex;flex-direction:column}.stage{flex:1;min-height:470px;border-radius:20px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f9e9f4 44%,#e9e4fb 100%)}
-.stage:before,.stage:after{content:"";position:absolute;border-radius:50%;border:1px solid #fff9;width:320px;height:320px;top:50%;left:50%;transform:translate(-50%,-50%)}.stage:after{width:390px;height:390px}
-.sparkle{position:absolute;color:#fff;font-size:24px;animation:float 3s ease-in-out infinite}.s1{top:12%;left:17%}.s2{top:22%;right:14%;animation-delay:.8s}.s3{bottom:17%;left:15%;animation-delay:1.4s}
-@keyframes float{50%{transform:translateY(-12px) rotate(12deg)}}
-.avatar{position:relative;width:220px;height:390px;z-index:1;animation:bob 3.8s ease-in-out infinite;filter:drop-shadow(0 18px 12px #6e527522)}
-@keyframes bob{50%{transform:translateY(-7px)}}
-.head{position:absolute;width:112px;height:128px;left:54px;top:42px;border-radius:48% 48% 45% 45%;background:#f3c9aa;z-index:3;box-shadow:inset -8px -5px 0 #d99f8c22}
-.hair{position:absolute;width:130px;height:150px;left:45px;top:25px;border-radius:52% 52% 35% 35%;background:#704b43;z-index:2}
-.hair:after{content:"";position:absolute;left:-4px;top:72px;width:138px;height:180px;border-radius:35% 35% 48% 48%;background:inherit;z-index:-1}
-.bangs{position:absolute;top:34px;left:58px;width:105px;height:60px;background:inherit;border-radius:50% 50% 45% 15%;z-index:4;transform:rotate(-5deg)}
-.eye{position:absolute;top:98px;width:8px;height:12px;border-radius:50%;background:#49353d;z-index:5}.eye.l{left:82px}.eye.r{left:132px}
-.blush{position:absolute;top:120px;width:19px;height:9px;border-radius:50%;background:#ed91a080;z-index:5}.blush.l{left:65px}.blush.r{left:137px}
-.mouth{position:absolute;top:133px;left:104px;width:13px;height:7px;border-bottom:2px solid #a85e6d;border-radius:50%;z-index:5}
-.neck{position:absolute;top:160px;left:97px;width:28px;height:30px;background:#eab99d;z-index:1}
-.body{position:absolute;top:177px;left:57px;width:106px;height:135px;background:#f2a8c7;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);z-index:2;border-radius:20px}
-.arms{position:absolute;top:188px;left:34px;width:155px;height:105px;border-left:17px solid #f3c9aa;border-right:17px solid #f3c9aa;border-radius:30% 30% 50% 50%;z-index:1}
-.skirt{position:absolute;top:270px;left:39px;width:145px;height:105px;background:#d7c5fa;clip-path:polygon(27% 0,73% 0,100% 100%,0 100%);z-index:3}
-.legs{position:absolute;top:355px;left:77px;width:67px;height:35px;border-left:19px solid #f3c9aa;border-right:19px solid #f3c9aa;z-index:2}
-.shoes{position:absolute;top:380px;left:65px;width:90px;height:16px;border-radius:50%;background:#fff;z-index:4;box-shadow:0 2px 0 #c5b4d7}
-.layer{position:absolute;z-index:6;pointer-events:none;font-size:34px;text-align:center;width:220px;top:0;left:0}.layer.top{top:183px;font-size:64px}.layer.bottom{top:285px;font-size:65px}.layer.dress{top:210px;font-size:100px}.layer.accessory{top:28px;font-size:34px}.layer.shoes{top:350px;font-size:38px}
-.preview-footer{display:flex;justify-content:space-between;align-items:center;padding:15px 2px 0}.hint{font-size:12px;color:var(--muted)}
-.wardrobe{padding:22px}.wardrobe-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.wardrobe h2{font:700 25px 'Playfair Display',serif;margin:0}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}.tab{padding:9px 13px;border-radius:999px;background:#f5f1f8;color:#776b85;font-size:12px;font-weight:800}.tab.active{background:#3b3048;color:white}
-.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 6px;min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--ink)}.item.selected{border:2px solid #e98bb8;background:#fff5fa;box-shadow:0 5px 15px #e98bb822}.item .emoji{font-size:30px}.item small{font-size:11px;font-weight:700;color:#82758e}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}.control-label{width:100%;font-size:11px;font-weight:800;color:#93869f;letter-spacing:1.4px;margin-bottom:2px}.swatch{width:28px;height:28px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ddd;cursor:pointer}.swatch.active{box-shadow:0 0 0 2px #4b3c59}.footer-note{text-align:center;color:#a69bad;font-size:11px;margin:18px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.stage{min-height:440px}.intro{align-items:start;gap:12px;flex-direction:column}header{padding:15px 20px}}
+:root{--ink:#392d46;--muted:#8d8199;--pink:#ef91bb;--lilac:#b7a4ef;--line:#eee7f2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 7%,#fff0f7,transparent 32%),radial-gradient(circle at 90% 80%,#eeeaff,transparent 34%),#faf8fc;color:var(--ink);font-family:'DM Sans',sans-serif}
+header{height:76px;padding:0 max(20px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;background:#ffffffc9;border-bottom:1px solid #eee8f3;backdrop-filter:blur(15px);position:sticky;top:0;z-index:5}
+.brand{font:700 25px 'Playfair Display',serif}.brand span{color:#e77eae}.eyebrow{font-size:10px;letter-spacing:2px;color:#9c8eaa;font-weight:800}
+button{font:inherit;cursor:pointer;border:0;transition:transform .18s,box-shadow .18s,background .18s}button:hover{transform:translateY(-2px)}button:focus-visible{outline:3px solid #b6a2ee;outline-offset:3px}
+.pill{border-radius:999px;padding:11px 17px;background:white;color:var(--ink);font-weight:800;box-shadow:0 5px 18px #4b2e5b12}.primary{background:linear-gradient(120deg,#ef91b9,#ac98ed);color:white}
+main{max-width:1160px;margin:30px auto;padding:0 22px}.intro{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:22px}.intro h1{font:700 clamp(30px,4vw,44px) 'Playfair Display',serif;margin:5px 0}.intro p{margin:0;color:var(--muted)}
+.panel{background:#ffffffdf;border:1px solid white;border-radius:25px;box-shadow:0 18px 55px #59416a12;overflow:hidden}
+#selectScreen{display:block}.character-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.character-card{background:#fff;border:2px solid transparent;border-radius:22px;padding:14px;text-align:center;box-shadow:0 10px 28px #59416a0d;transition:.2s}
+.character-card:hover{border-color:#edb1ce;transform:translateY(-4px)}.portrait{height:300px;border-radius:16px;display:grid;place-items:center;overflow:hidden;position:relative}
+.portrait:after{content:"✦  ✧  ✦";position:absolute;top:15px;right:14px;color:#fff;font-size:19px;letter-spacing:8px;opacity:.85}
+.character-card h3{font:700 22px 'Playfair Display',serif;margin:12px 0 3px}.character-card p{font-size:12px;color:var(--muted);margin:0 0 12px}.choose{width:100%;padding:11px;border-radius:999px;background:#f5eff8;color:#594c65;font-weight:800}.character-card:hover .choose{background:linear-gradient(120deg,#ef91b9,#ac98ed);color:white}
+.character-svg{height:275px;width:190px;filter:drop-shadow(0 15px 12px #59416a22);animation:float 3.5s ease-in-out infinite}.character-card:nth-child(2) .character-svg{animation-delay:.5s}.character-card:nth-child(3) .character-svg{animation-delay:1s}
+@keyframes float{50%{transform:translateY(-7px)}}
+#studio{display:none}.layout{display:grid;grid-template-columns:minmax(290px,1.02fr) minmax(350px,1fr);gap:20px}
+.preview{padding:17px;display:flex;flex-direction:column}.stage{min-height:500px;position:relative;overflow:hidden;border-radius:19px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#fff 0%,#f9eaf4 47%,#eae5fa 100%)}
+.stage:before,.stage:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #fff9;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}.stage:after{width:420px;height:420px}
+.spark{position:absolute;color:white;font-size:25px;animation:twinkle 2.8s ease-in-out infinite}.sp1{left:13%;top:17%}.sp2{right:14%;top:27%;animation-delay:.7s}.sp3{left:18%;bottom:19%;animation-delay:1.2s}
+@keyframes twinkle{50%{transform:translateY(-9px) rotate(16deg);opacity:.65}}
+#mainAvatar{width:min(310px,78%);height:450px;z-index:1;filter:drop-shadow(0 20px 13px #6c527522);animation:float 3.7s ease-in-out infinite}
+.preview-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 1px}.sub{font-size:11px;color:var(--muted)}
+.wardrobe{padding:22px}.wardrobe-top{display:flex;justify-content:space-between;align-items:center}.wardrobe h2{font:700 25px 'Playfair Display',serif;margin:0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tab{padding:9px 12px;border-radius:999px;background:#f4f0f7;color:#776b85;font-size:12px;font-weight:800}.tab.active{background:#3c3048;color:white}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.item{min-height:91px;border:1px solid var(--line);border-radius:15px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;color:var(--ink)}.item .glyph{font-size:27px}.item small{font-size:11px;font-weight:800}.item.selected{border:2px solid #e88db8;background:#fff5fa;box-shadow:0 5px 16px #e98bb822}
+.section-label{width:100%;font-size:10px;letter-spacing:1.5px;color:#93869f;font-weight:800;margin:0 0 2px}.color-section{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.swatch{width:27px;height:27px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ddd}.swatch.active{box-shadow:0 0 0 2px #493b57}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.footnote{text-align:center;color:#a69bad;font-size:11px;margin:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#382e45;color:white;border-radius:999px;padding:12px 18px;font-size:13px;font-weight:700;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.stage{min-height:470px}.character-grid{grid-template-columns:1fr}.portrait{height:260px}header{padding:0 18px}}
 </style></head>
 <body>
-<header><div><div class="brand">dreamy <span>dress up</span></div><div class="tag">DELUXE EDITION · STYLE YOUR STORY</div></div><button class="pill primary" id="randomTop">✦ Surprise me</button></header>
-<main><div class="intro"><div><div class="tag">YOUR LITTLE FASHION STUDIO</div><h1>Create a look that feels like you.</h1><p>Mix, match, accessorize, and make the whole look yours.</p></div><button class="pill" id="reset">↺ Reset look</button></div>
-<div class="layout">
-<section class="preview"><div class="stage"><span class="sparkle s1">✧</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span>
-<div class="avatar" id="avatar"><div class="hair" id="hair"></div><div class="bangs" id="bangs"></div><div class="head"></div><div class="eye l"></div><div class="eye r"></div><div class="blush l"></div><div class="blush r"></div><div class="mouth"></div><div class="neck"></div><div class="arms"></div><div class="body" id="body"></div><div class="skirt" id="skirt"></div><div class="legs"></div><div class="shoes"></div><div class="layer top" id="topLayer"></div><div class="layer bottom" id="bottomLayer"></div><div class="layer dress" id="dressLayer"></div><div class="layer accessory" id="accessoryLayer"></div><div class="layer shoes" id="shoeLayer"></div></div></div>
-<div class="preview-footer"><div><b id="lookName">The Sweetheart Look</b><div class="hint">Your style, your rules ✨</div></div><button class="pill primary" id="save">♡ Save look</button></div></section>
-<section class="wardrobe"><div class="wardrobe-head"><h2>Wardrobe</h2><span class="tag">01 / STYLE</span></div><div class="tabs" id="tabs"></div><div class="items" id="items"></div>
-<div class="controls"><div class="control-label">HAIR COLOR</div><div id="hairColors" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
-<div class="controls"><div class="control-label">OUTFIT COLOR</div><div id="outfitColors" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
-</section></div><div class="footer-note">Made for daydreamers ✦ Dreamy Dress Up Deluxe</div></main>
+<header><div><div class="brand">dreamy <span>dress up</span></div><div class="eyebrow">CHARACTER STUDIO · DELUXE</div></div><button class="pill" id="homeBtn" style="display:none">← Characters</button></header>
+<main>
+<section id="selectScreen">
+ <div class="intro"><div><div class="eyebrow">FIRST, MEET YOUR STYLE MUSES</div><h1>Who will you style today?</h1><p>Choose a character to enter the fashion studio.</p></div><span class="eyebrow">3 CHARACTERS TO DISCOVER ✦</span></div>
+ <div class="character-grid" id="characterGrid"></div>
+</section>
+<section id="studio">
+ <div class="intro"><div><div class="eyebrow">YOUR LITTLE FASHION WORLD</div><h1 id="welcomeTitle">Let's create a look.</h1><p>Mix, match, accessorize, and make it yours.</p></div><button class="pill" id="random">✦ Surprise me</button></div>
+ <div class="layout">
+  <section class="panel preview"><div class="stage"><span class="spark sp1">✧</span><span class="spark sp2">✦</span><span class="spark sp3">✧</span><div id="avatarMount"></div></div>
+   <div class="preview-foot"><div><b id="lookName">Custom Style</b><div class="sub">Your style, your rules ✨</div></div><button class="pill primary" id="save">♡ Save look</button></div>
+  </section>
+  <section class="panel wardrobe"><div class="wardrobe-top"><h2>Wardrobe</h2><span class="eyebrow">STYLE / 01</span></div><div class="tabs" id="tabs"></div><div class="items" id="items"></div>
+   <div class="color-section"><div class="section-label">HAIR COLOR</div><div class="swatches" id="hairColors"></div></div>
+   <div class="color-section"><div class="section-label">OUTFIT COLOR</div><div class="swatches" id="outfitColors"></div></div>
+   <div class="actions"><button class="pill" id="load">↻ Load saved look</button><button class="pill" id="reset">Reset look</button></div>
+  </section>
+ </div>
+</section>
+<div class="footnote">Dream big. Dress boldly. ✦ Dreamy Dress Up Studio</div>
+</main><div class="toast" id="toast"></div>
 <script>
-const catalog={
-Hair:[['Long waves','💇🏻‍♀️'],['High pony','👱🏻‍♀️'],['Curly bob','👩🏻‍🦱'],['Twin buns','👧🏻'],['Elegant updo','💆🏻‍♀️'],['Side braid','🧝🏻‍♀️']],
-Tops:[['Heart top','💗'],['Cozy sweater','🧶'],['Ruffle blouse','🎀'],['Star tee','⭐'],['Denim jacket','🧥'],['Sparkle top','✨']],
-Bottoms:[['Pleated skirt','👗'],['Wide-leg pants','👖'],['Tulle skirt','🩰'],['Shorts','🩳'],['Flared skirt','🌸'],['Classic jeans','👖']],
-Dresses:[['Party dress','👗'],['Fairy dress','🧚'],['Satin gown','💃'],['Garden dress','🌷'],['Bow dress','🎀'],['Starlight dress','🌟']],
-Shoes:[['Ballet flats','🥿'],['Platform shoes','👠'],['Cute sneakers','👟'],['Glitter heels','👡'],['Mary Janes','🎀'],['Boots','🥾']],
-Accessories:[['Pearl necklace','📿'],['Sparkle crown','👑'],['Heart purse','👜'],['Flower clip','🌼'],['Star earrings','⭐'],['Cute glasses','🤓']]
-};
-const tabs=Object.keys(catalog);let active='Tops';let chosen={Hair:0,Tops:0,Bottoms:0,Dresses:-1,Shoes:0,Accessories:-1};let hairColor='#704b43',outfitColor='#f2a8c7';
+const characters=[
+ {id:'aria',name:'Aria',tag:'The pink-daydreamer',skin:'#f0c5a8',hair:'#704b43',outfit:'#efa5c7',bg:'linear-gradient(145deg,#f9dce9,#f4eafa)',hairStyle:'waves'},
+ {id:'cleo',name:'Cleo',tag:'The lavender trendsetter',skin:'#d99c78',hair:'#302633',outfit:'#b8a4f4',bg:'linear-gradient(145deg,#e7defb,#f9e7f2)',hairStyle:'bob'},
+ {id:'skye',name:'Skye',tag:'The sunshine stylist',skin:'#f5d2b5',hair:'#c58b55',outfit:'#8fc9c0',bg:'linear-gradient(145deg,#e1f3ef,#fff0d9)',hairStyle:'ponytail'}
+];
+let current=characters[0],tab='Tops',hairColor='',outfitColor='';
+const wardrobe={Hair:[['Soft waves','〰'],['High pony','⌁'],['Curly bob','❋'],['Twin buns','✿'],['Long straight','♢'],['Side braid','❧']],Tops:[['Sweetheart top','♡'],['Cozy sweater','▤'],['Ruffle blouse','❀'],['Star tee','✦'],['Denim jacket','▥'],['Sparkle top','✧']],Bottoms:[['Pleated skirt','♧'],['Wide-leg pants','▥'],['Tulle skirt','✿'],['Cute shorts','▱'],['Flared skirt','❀'],['Classic jeans','▤']],Dresses:[['Party dress','♢'],['Fairy dress','✧'],['Satin gown','♡'],['Garden dress','❀'],['Bow dress','🎀'],['Starlight dress','✦']],Shoes:[['Ballet flats','⌑'],['Platform shoes','▰'],['Cute sneakers','◒'],['Glitter heels','♢'],['Mary Janes','♡'],['Ankle boots','▣']],Accessories:[['Pearl necklace','◦'],['Sparkle crown','♛'],['Heart purse','♡'],['Flower clip','✿'],['Star earrings','✦'],['Cute glasses','⌑']]};
+const hairPalette=['#704b43','#302633','#c58b55','#d9b66f','#9b657e','#d9d1e6','#a85e45'];
+const outfitPalette=['#efa5c7','#b8a4f4','#8fc9c0','#f4c66e','#9fb8e9','#ef9d91','#f5e9f1','#38465f'];
+let selected={Hair:0,Tops:0,Bottoms:0,Dresses:-1,Shoes:0,Accessories:-1};
 const $=id=>document.getElementById(id);
-function renderTabs(){$('tabs').innerHTML=tabs.map(t=>`<button class="tab ${t===active?'active':''}" data-tab="${t}">${t}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;renderTabs();renderItems()})}
-function renderItems(){$('items').innerHTML=catalog[active].map((it,i)=>`<button class="item ${chosen[active]===i?'selected':''}" data-item="${i}"><span class="emoji">${it[1]}</span><small>${it[0]}</small></button>`).join('');document.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{chosen[active]=+b.dataset.item;updateAvatar();renderItems()})}
-function updateAvatar(){
-$('hair').style.background=hairColor;$('bangs').style.background=hairColor;
-$('topLayer').textContent=chosen.Tops>=0?catalog.Tops[chosen.Tops][1]:'';
-$('bottomLayer').textContent=chosen.Bottoms>=0?catalog.Bottoms[chosen.Bottoms][1]:'';
-$('dressLayer').textContent=chosen.Dresses>=0?catalog.Dresses[chosen.Dresses][1]:'';
-$('accessoryLayer').textContent=chosen.Accessories>=0?catalog.Accessories[chosen.Accessories][1]:'';
-$('shoeLayer').textContent=chosen.Shoes>=0?catalog.Shoes[chosen.Shoes][1]:'';
-$('body').style.background=outfitColor;$('skirt').style.background=outfitColor;
-$('lookName').textContent=chosen.Dresses>=0?catalog.Dresses[chosen.Dresses][0]+' Look':'Custom Style';
-$('hair').style.height=chosen.Hair===1?'118px':chosen.Hair===2?'120px':'150px';
-$('hair').style.borderRadius=chosen.Hair===2?'50%':'52% 52% 35% 35%';
-}
-const hairPalette=['#704b43','#2f2938','#c58b55','#d6b36f','#9b657e','#d8d2df'];
-const outfitPalette=['#f2a8c7','#b8a4f4','#8fc9c0','#f4c66e','#a8bce9','#ef9d91','#f5e9f1'];
-function colors(target,palette,kind){$(target).innerHTML=palette.map((c,i)=>`<button class="swatch ${i===0?'active':''}" style="background:${c}" aria-label="Color ${i+1}" data-color="${c}"></button>`).join('');$(target).querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{if(kind==='hair')hairColor=b.dataset.color;else outfitColor=b.dataset.color;$(target).querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');updateAvatar()})}
-function randomize(){Object.keys(catalog).forEach(k=>chosen[k]=Math.floor(Math.random()*catalog[k].length));chosen.Dresses=Math.random()>.55?Math.floor(Math.random()*catalog.Dresses.length):-1;chosen.Accessories=Math.random()>.25?Math.floor(Math.random()*catalog.Accessories.length):-1;hairColor=hairPalette[Math.floor(Math.random()*hairPalette.length)];outfitColor=outfitPalette[Math.floor(Math.random()*outfitPalette.length)];updateAvatar();renderItems();colors('hairColors',hairPalette,'hair');colors('outfitColors',outfitPalette,'outfit')}
-$('randomTop').onclick=randomize;$('reset').onclick=()=>{chosen={Hair:0,Tops:0,Bottoms:0,Dresses:-1,Shoes:0,Accessories:-1};hairColor=hairPalette[0];outfitColor=outfitPalette[0];updateAvatar();renderItems();colors('hairColors',hairPalette,'hair');colors('outfitColors',outfitPalette,'outfit')};
-$('save').onclick=()=>{const data={chosen,hairColor,outfitColor};localStorage.setItem('dreamySavedLook',JSON.stringify(data));$('save').textContent='♥ Saved!';setTimeout(()=>$('save').textContent='♡ Save look',1400)};
-renderTabs();renderItems();colors('hairColors',hairPalette,'hair');colors('outfitColors',outfitPalette,'outfit');updateAvatar();
+function svgAvatar(c,mini=false){let scale=mini?'height:275px':'width:min(310px,78%);height:450px';return `<svg class="${mini?'character-svg':''}" style="${mini?'':scale}" viewBox="0 0 300 450" role="img" aria-label="${c.name} fashion avatar"><defs><linearGradient id="skin-${c.id}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${c.skin}"/><stop offset="1" stop-color="#d99f8c"/></linearGradient><linearGradient id="hair-${c.id}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${c.hair}"/><stop offset="1" stop-color="#382c3a"/></linearGradient></defs><ellipse cx="150" cy="426" rx="69" ry="9" fill="#9e7fae" opacity=".15"/><path d="M88 111 Q65 34 145 25 Q235 22 220 120 L232 253 Q206 282 190 239 L105 252 Q78 235 78 177Z" fill="url(#hair-${c.id})"/><path d="M119 333 Q112 374 118 413 L139 413 Q145 371 150 341Z M151 339 Q157 376 161 413 L183 413 Q185 370 179 330Z" fill="url(#skin-${c.id})"/><path d="M111 405 Q125 397 142 410 L144 424 Q125 432 105 421Z M158 410 Q174 398 189 408 L196 421 Q177 432 160 423Z" fill="#fff" stroke="#d6bfdc" stroke-width="2"/><path d="M105 181 Q79 207 73 267 Q73 281 85 283 Q97 281 101 265 L128 211Z M194 181 Q220 207 226 267 Q226 281 214 283 Q202 281 198 265 L172 211Z" fill="url(#skin-${c.id})"/><path d="M132 145 L168 145 L169 188 Q150 205 131 188Z" fill="url(#skin-${c.id})"/><path id="topShape" d="M111 179 Q132 164 150 176 Q169 164 190 179 L205 271 Q179 287 150 278 Q121 287 95 271Z" fill="${c.outfit}" stroke="#d985b0" stroke-width="1.5"/><path id="skirtShape" d="M103 267 Q150 283 197 267 L221 350 Q150 373 79 350Z" fill="${c.outfit}" stroke="#aa94df" stroke-width="1.5"/><path id="dressShape" d="M111 179 Q132 164 150 176 Q169 164 190 179 L207 268 Q225 321 235 365 Q150 389 65 365 Q75 320 93 268Z" fill="${c.outfit}" opacity="0" stroke="#d985b0" stroke-width="2"/><ellipse cx="150" cy="105" rx="57" ry="70" fill="url(#skin-${c.id})"/><ellipse cx="94" cy="111" rx="10" ry="17" fill="${c.skin}"/><ellipse cx="206" cy="111" rx="10" ry="17" fill="${c.skin}"/><path d="M122 108 Q132 98 141 108 M160 108 Q170 98 180 108" fill="none" stroke="#6a4650" stroke-width="3" stroke-linecap="round"/><ellipse cx="132" cy="120" rx="5" ry="7" fill="#4b3442"/><ellipse cx="170" cy="120" rx="5" ry="7" fill="#4b3442"/><circle cx="134" cy="118" r="1.5" fill="white"/><circle cx="172" cy="118" r="1.5" fill="white"/><ellipse cx="116" cy="137" rx="12" ry="6" fill="#ee91a7" opacity=".36"/><ellipse cx="184" cy="137" rx="12" ry="6" fill="#ee91a7" opacity=".36"/><path d="M144 150 Q150 155 157 150" fill="none" stroke="#a65f70" stroke-width="2" stroke-linecap="round"/><path id="hairFront" d="M94 111 Q75 37 144 28 Q218 20 208 107 Q190 82 174 75 Q149 104 104 91Z" fill="url(#hair-${c.id})"/><path id="hairLock" d="M103 75 Q121 90 143 82 Q132 103 109 105Z" fill="${c.hair}" opacity=".7"/><g id="accessory" opacity="0"><path d="M112 48 Q150 9 188 48" fill="none" stroke="#e5b74f" stroke-width="5"/><circle cx="112" cy="48" r="5" fill="#fff0a9"/><circle cx="188" cy="48" r="5" fill="#fff0a9"/><path d="M150 24 L156 36 L150 43 L144 36Z" fill="#fff0a9"/></g></svg>`}
+function renderCharacters(){$('characterGrid').innerHTML=characters.map(c=>`<article class="character-card"><div class="portrait" style="background:${c.bg}">${svgAvatar(c,true)}</div><h3>${c.name}</h3><p>${c.tag}</p><button class="choose" data-character="${c.id}">Choose ${c.name} ✨</button></article>`).join('');document.querySelectorAll('[data-character]').forEach(b=>b.onclick=()=>enterStudio(b.dataset.character))}
+function enterStudio(id){current=characters.find(c=>c.id===id);hairColor=current.hair;outfitColor=current.outfit;selected={Hair:0,Tops:0,Bottoms:0,Dresses:-1,Shoes:0,Accessories:-1};$('selectScreen').style.display='none';$('studio').style.display='block';$('homeBtn').style.display='inline-block';$('avatarMount').innerHTML=svgAvatar(current);$('welcomeTitle').textContent=`Let's style ${current.name}.`;renderTabs();renderItems();renderColors('hairColors',hairPalette,'hair');renderColors('outfitColors',outfitPalette,'outfit');applyLook();window.scrollTo({top:0,behavior:'smooth'})}
+function home(){$('studio').style.display='none';$('selectScreen').style.display='block';$('homeBtn').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
+function renderTabs(){let keys=Object.keys(wardrobe);$('tabs').innerHTML=keys.map(k=>`<button class="tab ${k===tab?'active':''}" data-tab="${k}">${k}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();renderItems()})}
+function renderItems(){$('items').innerHTML=wardrobe[tab].map((it,i)=>`<button class="item ${selected[tab]===i?'selected':''}" data-i="${i}"><span class="glyph">${it[1]}</span><small>${it[0]}</small></button>`).join('');document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected[tab]=+b.dataset.i;applyLook();renderItems()})}
+function renderColors(id,palette,type){$(id).innerHTML=palette.map(c=>`<button class="swatch ${c===(type==='hair'?hairColor:outfitColor)?'active':''}" style="background:${c}" data-c="${c}" aria-label="Choose color"></button>`).join('');$(id).querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(type==='hair')hairColor=b.dataset.c;else outfitColor=b.dataset.c;renderColors(id,palette,type);applyLook()})}
+function applyLook(){let svg=$('avatarMount').querySelector('svg');if(!svg)return;svg.querySelector('#hairFront').style.fill=hairColor;svg.querySelector('#hairLock').style.fill=hairColor;svg.querySelector('#hairBack').style.fill=hairColor;svg.querySelector('#topShape').style.fill=outfitColor;svg.querySelector('#skirtShape').style.fill=outfitColor;svg.querySelector('#dressShape').style.fill=outfitColor;let dress=selected.Dresses>=0;svg.querySelector('#dressShape').style.opacity=dress?1:0;svg.querySelector('#topShape').style.opacity=dress?0:1;svg.querySelector('#skirtShape').style.opacity=dress?0:1;svg.querySelector('#accessory').style.opacity=selected.Accessories===1?1:0;$('lookName').textContent=dress?wardrobe.Dresses[selected.Dresses][0]+' Look':wardrobe.Tops[selected.Tops][0]+' Style'}
+function randomize(){Object.keys(wardrobe).forEach(k=>selected[k]=Math.floor(Math.random()*wardrobe[k].length));if(Math.random()<.45)selected.Dresses=-1;if(Math.random()<.3)selected.Accessories=-1;hairColor=hairPalette[Math.floor(Math.random()*hairPalette.length)];outfitColor=outfitPalette[Math.floor(Math.random()*outfitPalette.length)];applyLook();renderItems();renderColors('hairColors',hairPalette,'hair');renderColors('outfitColors',outfitPalette,'outfit');notify('A fresh look just arrived! ✨')}
+function notify(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
+$('homeBtn').onclick=home;$('random').onclick=randomize;
+$('reset').onclick=()=>{selected={Hair:0,Tops:0,Bottoms:0,Dresses:-1,Shoes:0,Accessories:-1};hairColor=current.hair;outfitColor=current.outfit;applyLook();renderItems();renderColors('hairColors',hairPalette,'hair');renderColors('outfitColors',outfitPalette,'outfit');notify('Fresh start!')};
+$('save').onclick=()=>{localStorage.setItem('dreamyV3-'+current.id,JSON.stringify({selected,hairColor,outfitColor}));notify(`${current.name}'s look saved on this device! ♥`)};
+$('load').onclick=()=>{let raw=localStorage.getItem('dreamyV3-'+current.id);if(!raw){notify('Save a look for this character first!');return}let v=JSON.parse(raw);selected=v.selected;hairColor=v.hairColor;outfitColor=v.outfitColor;applyLook();renderItems();renderColors('hairColors',hairPalette,'hair');renderColors('outfitColors',outfitPalette,'outfit');notify('Saved look loaded!')};
+renderCharacters();
 </script></body></html>
